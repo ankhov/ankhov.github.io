@@ -26,6 +26,7 @@
 <div id="home">
 <canvas aria-hidden="true"></canvas>
 <div class="identity"><h1>ankhov</h1><p data-t="name"></p><small data-t="line"></small></div>
+<button id="scene"></button>
 <footer><output aria-hidden="true"></output><button id="light"></button></footer>
 <a class="down" href="#about" aria-label="↓">[ ↓ ]</a>
 </div>
@@ -38,7 +39,7 @@
 <div class="split">
 <div><h2 data-t="research"></h2><h3 data-t="model"></h3><p data-t="science"></p>
 <code>Gᴱ/RT = x₁x₂(A₁₂x₁ + A₂₁x₂)</code>
-<p data-t="try" data-view="flat" hidden></p><p data-t="meshHelp" data-view="mesh"></p></div>
+<p data-t="try" data-view="flat" hidden></p><p data-t="meshHelp" data-view="mesh"></p><button id="study"></button></div>
 <div class="plot">
 <div class="plotbar"><div class="modes"><button id="mesh" aria-pressed="true" data-t="mesh"></button><button id="flat" aria-pressed="false" data-t="flat"></button></div><button id="reset" data-t="reset"></button></div>
 <small data-t="demo"></small><div id="reading"></div>
@@ -80,8 +81,14 @@
 </div>
 <div data-t="help"></div></div>
 <pre id="log" role="log"></pre></div>
+<div id="pulse" hidden><div role="status"></div><div></div><button>↵ shell</button></div>
 <div id="shortcuts"><button>help</button><button>neofetch</button><button>ls</button><button>graph</button><button>contacts</button></div>
 <form><span>~/ $</span><input id="cmd" autocomplete="off" autofocus spellcheck="false" aria-label="Command"><button>↵</button></form>
+</dialog>
+<dialog id="case" aria-labelledby="caseTitle">
+  <div><span>278.15 K / 16</span><button aria-label="Close">×</button></div>
+  <h3 id="caseTitle"></h3><strong></strong><p></p>
+  <div><a href="https://github.com/ankhov/CurvativeParameter#readme" target="_blank" rel="noopener">GitHub ↗</a><button></button></div>
 </dialog>
 <div id="trace" aria-hidden="true">·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     </div>
 <div id="boot" hidden aria-hidden="true">ankhov / init <span>░▒▓█</span></div>

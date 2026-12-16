@@ -98,36 +98,66 @@ export function scene(canvas:HTMLCanvasElement) {
     const crestMap=Array.from({length:canvas.width},(_,i)=>ridge(i/canvas.width,z)*H+H*(W<680?.065*(1-z):0))
     return {points,crestMap}
   })
-  return (t:number,lx:number,ly:number,progress:number)=>{
+  return (t:number,lx:number,ly:number,progress:number,mode='ridge')=>{
     pixels.set(stars)
-    const shifts=layers.map((_,n)=>(lx-.5)*cell*(n+1)*1.4+Math.sin(t*.45+n)*cell)
-    const lift=layers.map((_,n)=>H*progress*(.22-.1*n))
-    function hidden(x:number,y:number,first:number){
-      for(let k=first;k<layers.length;k++){
-        const col=Math.max(0,Math.min(frame.width-1,Math.round((x-shifts[k])*r)))
-        if(y>=layers[k].crestMap[col]+lift[k])return true
+    if(mode==='tide'){
+      const sun=W*(.18+.64*lx), horizon=H*(.73+.14*progress)
+      for(let j=0;j<16;j++)for(let i=-8;i<=8;i++){
+        const d=Math.hypot(i,j-8)
+        if(d<8)rock(sun+i*cell,horizon+(j-16)*cell,.55+.42*Math.cos(d*.78))
       }
-      return false
-    }
-    layers.forEach(({points},n)=>{
-      // Sparse drifting strata visible through gaps in the foreground.
-      if(n>0){
-        for(let i=0;i<130;i++){
-          const u=((i*0.618+t*.009*n)%1)
-          const v=.65+n*.09+.039*Math.sin(13*u+t*.25)+.027*Math.sin(i*59)
-          if(!hidden(u*W,v*H,n))rock(u*W,v*H,.24+.1*Math.cos(u*22-t*.6))
+      for(let j=0;j*cell<H-horizon;j++){
+        const z=j*cell/H
+        for(let i=0;i*cell<W;i++){
+          const u=i*cell/W
+          const swell=Math.sin(u*16+t+j*.38)+Math.cos(32*u-t*1.4+j*.24)
+          const crest=Math.sin(j*.91+t*1.7+swell+Math.sin(58*u-t))
+          const reflection=1/(1+((i*cell-sun)/(cell*6+z*W*.52))**2)
+          rock(i*cell,horizon+j*cell+swell*H*(.006+z*.09),
+            (.18+.82*reflection)*(.65+.35*crest)+.42*Math.max(0,crest)**10)
         }
       }
-      for(const p of points){
-          const px=p.u*W+shifts[n],py=p.v*H+lift[n]
-          if(hidden(px,py,n+1))continue
-          const dx=lx-p.u,dy=ly-p.v
-          const light=1/(1+17*dx*dx+2*dy*dy)
-          const face=Math.max(0,.35+p.normal*(dx*2.6+.38))
-          const value=(p.edge?1:.06+p.grain+face*.6+p.snow*.36)*(1-.13*n)
-          rock(px,py,value*(.38+1.15*light))
+    }else if(mode==='nova'){
+      const tilt=(lx-.5)*.27
+      for(let i=5400;i>0;i--){
+        const radius=i/5400
+        const phase=i%3*2.0944+radius*6-t*.18+Math.sin(i*736.27)*.31
+        const dx=radius*Math.cos(phase)
+        const dy=radius*Math.sin(phase)*(.11+.09*ly)+dx*tilt
+        const dust=Math.sin(i*27.17)
+        rock(W*(.5+.58*dx),H*(.819+dy+.16*progress+.033*dust),
+          (1-radius*.84)*(.74+.26*Math.cos(i*71))+.19*dust)
       }
-    })
+    }else{
+      const shifts=layers.map((_,n)=>(lx-.5)*cell*(n+1)*1.4+Math.sin(t*.45+n)*cell)
+      const lift=layers.map((_,n)=>H*progress*(.22-.1*n))
+      function hidden(x:number,y:number,first:number){
+        for(let k=first;k<layers.length;k++){
+          const col=Math.max(0,Math.min(frame.width-1,Math.round((x-shifts[k])*r)))
+          if(y>=layers[k].crestMap[col]+lift[k])return true
+        }
+        return false
+      }
+      layers.forEach(({points},n)=>{
+        // Sparse drifting strata visible through gaps in the foreground.
+        if(n>0){
+          for(let i=0;i<130;i++){
+            const u=((i*0.618+t*.009*n)%1)
+            const v=.65+n*.09+.039*Math.sin(13*u+t*.25)+.027*Math.sin(i*59)
+            if(!hidden(u*W,v*H,n))rock(u*W,v*H,.24+.1*Math.cos(u*22-t*.6))
+          }
+        }
+        for(const p of points){
+            const px=p.u*W+shifts[n],py=p.v*H+lift[n]
+            if(hidden(px,py,n+1))continue
+            const dx=lx-p.u,dy=ly-p.v
+            const light=1/(1+17*dx*dx+2*dy*dy)
+            const face=Math.max(0,.35+p.normal*(dx*2.6+.38))
+            const value=(p.edge?1:.06+p.grain+face*.6+p.snow*.36)*(1-.13*n)
+            rock(px,py,value*(.38+1.15*light))
+        }
+      })
+    }
     for(let i=0;i<depth.length;i++){
       const d=depth[i]
       if(!d) continue

@@ -468,3 +468,14 @@ section:focus,#home:focus {outline:none}
 
 .source {display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px}
 .source time {font-size:11px;color:#aaa}
+#scene {position:absolute;bottom:10svh;left:4vw;background:#050505ca;padding:0 12px;font-size:12px;letter-spacing:.07em;z-index:1}
+#study {font-size:12px;color:#ddd}
+#case {width:min(92vw,500px);background:#090909;color:white;border:1px solid #555;padding:20px 6%;font:inherit;padding-inline:min(6vw,32px)}
+#case div {display:flex;align-items:center;justify-content:space-between;color:#bbb}
+#case strong {display:block;font:400 clamp(19px,5vw,32px) 'JetBrains Mono',monospace}
+#case p {line-height:1.6;min-height:9em}
+#pulse:not([hidden]) {text-align:center;overflow:auto;padding:16px;margin:auto;width:100%}
+#pulse div:nth-child(2) {display:flex;justify-content:center;margin:18px auto}
+#pulse div button {min-width:0;width:13%;max-width:54px;font-size:21px;border:1px solid #444}
+#pulse [aria-pressed=true] {background:white;color:black}
+@media(max-height:520px){#scene {bottom:44px}}

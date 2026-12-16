@@ -43,6 +43,20 @@ if(CSS.supports('animation-timeline: view()')){
   })
 }
 const hero=el('#home')
+const scenes=['ridge','tide','nova']
+let mode=scenes.includes(localStorage.scene)?localStorage.scene:'ridge'
+function labelScene(){
+  const i=scenes.indexOf(mode)
+  el('#scene').textContent='0'+(i+1)+' / '+(lang==='ru'?['Горы','Прилив','Галактика'][i]:mode.toUpperCase())+'  ›'
+  el('#scene').title=lang==='ru'?'Следующая сцена':'Next scene'
+}
+function switchScene(next:string){
+  localStorage.scene=mode=next
+  labelScene()
+  restart()
+  if(enabled)el('canvas').animate([{opacity:.15},{opacity:1}],{duration:650,easing:'ease-out'})
+}
+el('#scene').onclick=()=>switchScene(scenes[(scenes.indexOf(mode)+1)%scenes.length])
 const visible=new Set<Element>([hero])
 let draw=scene(el<HTMLCanvasElement>('canvas')),frame=0,last=0,lastArt=0
 const coords=el('output')
@@ -53,7 +67,7 @@ function render(now:number){
     last=now
     if(visible.has(hero) && !terminal.classList.contains('playing')){
       if(auto){x=.5+.38*Math.sin(t*.47); y=.32+.18*Math.cos(t*.39)}
-      draw(t,enabled?x:.35,enabled?y:.23,enabled?Math.min(1,Math.max(0,scrollY/innerHeight)):0)
+      draw(t,enabled?x:.35,enabled?y:.23,enabled?Math.min(1,Math.max(0,scrollY/innerHeight)):0,mode)
       const value='+ X '+String(Math.round(x*innerWidth)).padStart(4,'0')+'   Y '+String(Math.round(y*innerHeight)).padStart(4,'0')
       if(coords.textContent!==value) coords.textContent=value
     }
@@ -80,6 +94,8 @@ const observer=new IntersectionObserver(entries=>{
 })
 for(const node of [hero,...art])observer.observe(node)
 function update(){
+  labelScene()
+  el('#study').textContent=lang==='ru'?'[ Разбор эксперимента ↗ ]':'[ Explore a real fit ↗ ]'
   const text=copy[lang]
   if(!enabled)travel.cancel()
   document.documentElement.lang=lang
@@ -170,7 +186,7 @@ function print(line:string){
   screenPane.scrollTop=screenPane.scrollHeight
 }
 function focusTerminal(){
-  const target=terminal.classList.contains('playing')?el('#game .pad button:nth-child(2)'):cmd
+  const target=!el('#pulse').hidden?el('#pulse button'):terminal.classList.contains('playing')?el('#game .pad button:nth-child(2)'):cmd
   target.focus({preventScroll:true})
 }
 function toggle(){
@@ -201,9 +217,65 @@ const commands=['help',...sections,'ls','open','lang','fx','light','clear','exit
 const historyList:string[]=[]
 let position=0
 const startGame=orbitGame(terminal,beep)
+const pulse=el('#pulse')
+function leavePulse(){
+  if(pulse.hidden)return
+  pulse.hidden=true
+  terminal.classList.remove('playing')
+  if(terminal.open)focusTerminal()
+}
+terminal.addEventListener('close',leavePulse)
+el('#pulse > button').onclick=leavePulse
+function startPulse(){
+  pulse.hidden=false
+  terminal.classList.add('playing')
+  const board=el('#pulse div:nth-child(2)')
+  board.replaceChildren()
+  let moves=0,bits=0
+  const masks=[3,7,14,28,56,112,96]
+  while(!bits)for(const mask of masks)if(Math.random()<.5)bits^=mask
+  const keys=masks.map((mask,i)=>{
+    const key=document.createElement('button')
+    key.onclick=()=>{
+      if(!bits)return startPulse()
+      bits^=mask
+      moves++
+      beep()
+      paint()
+    }
+    key.title=String(i+1)
+    board.append(key)
+    return key
+  })
+  function paint(){
+    keys.forEach((key,i)=>{
+      const active=!!(bits & (1<<i))
+      key.textContent=active?'◆':'·'
+      key.setAttribute('aria-pressed',String(active))
+    })
+    el('#pulse div').textContent=moves+' / '+(bits?
+      (lang==='ru'?'Погаси все сигналы. Клавиши 1–7 меняют и соседние.':'Silence all signals. Keys 1–7 flip adjacent cells too.'):
+      (lang==='ru'?'Тишина. Ещё раунд?':'Silent. Again?'))
+  }
+  paint()
+  focusTerminal()
+}
+window.addEventListener('keydown',e=>{
+  if(pulse.hidden||terminal.classList.contains('mini'))return
+  if(e.key==='Escape'){e.stopImmediatePropagation();leavePulse()}
+  else if(/^[1-7]$/.test(e.key)&&!e.repeat)all('#pulse div button')[Number(e.key)-1].click()
+},true)
 function run(line:string){
+  if(line.toLowerCase()==='pulse')return startPulse()
   if(line.toLowerCase()==='orbit')return startGame()
   const [op,arg,b]=line.toLowerCase().split(/\s+/)
+  if(op==='scene'||op==='supernova'){
+    const next=op==='supernova'?'nova':arg
+    if(!scenes.includes(next))return print('scene ridge | tide | nova')
+    terminal.close()
+    switchScene(next)
+    return travel.go(hero,true)
+  }
   const text=copy[lang]
   const dest=op==='graph'?'research':op==='contact'?'contacts':op
   if(sections.includes(dest)){
@@ -218,7 +290,7 @@ function run(line:string){
     '02  ls   open <repo>   tree   whoami   neofetch',
     '03  lang ru|en   fx on|off   sound on|off',
     '04  light <x> <y> | auto   theme crt|mono',
-    '05  history   clear   reset   exit'
+    '05  history   clear   reset   exit   scene'
   ].join('\n'))
   if(op==='ls')return print(repos.join('\n'))
   if(op==='open'){
@@ -324,6 +396,7 @@ if(enabled && !localStorage.boot){
 }
 window.addEventListener('keydown',e=>{
   skip()
+  if(study.open)return
   if(e.key==='Escape' && terminal.open)terminal.close()
   if(e.code==='Backquote'||['~','ё','Ё'].includes(e.key)){e.preventDefault();toggle()}
 })
@@ -337,6 +410,29 @@ for(const article of projects){
     if(enabled)art.animate([{opacity:.25},{opacity:1}],{duration:270})
   })
 }
+const study=el<HTMLDialogElement>('#case')
+function chapter(i:number){
+  const ru=lang==='ru'
+  const pages=ru?[
+    ['Измерение','1116 J/mol','При мольной доле этанола 0,4069 в смеси с 1-хлорбутаном измерили избыточную энтальпию. Это одна из 16 точек при 278,15 K.'],
+    ['Подгонка','1165.22 J/mol','По всем 16 точкам подобрали параметры модели. Для того же состава расчёт даёт на 49,22 Дж/моль больше измеренного значения.'],
+    ['Ошибка подгонки','RMSE 32.59 J/mol','Это среднеквадратичная ошибка по всем 16 точкам, на которых подбирали параметры. Точность на новых данных нужно проверять отдельно.']
+  ]:[
+    ['Measurement','1116 J/mol','At an ethanol mole fraction of 0.4069 in 1-chlorobutane, this is the measured excess enthalpy. It is one of 16 observations at 278.15 K.'],
+    ['Fit','1165.22 J/mol','The model uses all 16 observations to estimate its parameters. At this composition it overshoots the measurement by 49.22 J/mol.'],
+    ['Fit error','RMSE 32.59 J/mol','The root mean square error covers the same 16 points used to fit the model. Predictive accuracy on new data requires a separate test.']
+  ]
+  const [title,value,body]=pages[i]
+  el('#caseTitle').textContent='0'+(i+1)+' / '+title
+  el('#case strong').textContent=value
+  el('#case p').textContent=body
+  const next=el('#case div:last-child button')
+  next.textContent=i===2?(ru?'Готово':'Done'):(ru?'Далее →':'Next →')
+  next.onclick=()=>i===2?study.close():chapter(i+1)
+  if(enabled)el('#case strong').animate([{opacity:.1},{opacity:1}],{duration:360})
+}
+el('#case button').onclick=()=>study.close()
+el('#study').onclick=()=>{chapter(0);study.showModal()}
 plot()
 document.body.classList.add('ready')
 update()
