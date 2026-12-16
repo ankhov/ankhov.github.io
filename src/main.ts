@@ -414,12 +414,12 @@ const study=el<HTMLDialogElement>('#case')
 function chapter(i:number){
   const ru=lang==='ru'
   const pages=ru?[
-    ['Измерение','1116 J/mol','При мольной доле этанола 0,4069 в смеси с 1-хлорбутаном измерили избыточную энтальпию. Это одна из 16 точек при 278,15 K.'],
-    ['Подгонка','1165.22 J/mol','По всем 16 точкам подобрали параметры модели. Для того же состава расчёт даёт на 49,22 Дж/моль больше измеренного значения.'],
+    ['Данные','1116 J/mol','Для смеси 1-хлорбутана с этанолом избыточную энергию Гиббса рассчитали по данным о давлении. Здесь мольная доля этанола равна 0,4069.'],
+    ['Подгонка','1165.22 J/mol','По всем 16 точкам подобрали параметры модели. Для того же состава расчёт даёт на 49,22 Дж/моль больше табличного значения.'],
     ['Ошибка подгонки','RMSE 32.59 J/mol','Это среднеквадратичная ошибка по всем 16 точкам, на которых подбирали параметры. Точность на новых данных нужно проверять отдельно.']
   ]:[
-    ['Measurement','1116 J/mol','At an ethanol mole fraction of 0.4069 in 1-chlorobutane, this is the measured excess enthalpy. It is one of 16 observations at 278.15 K.'],
-    ['Fit','1165.22 J/mol','The model uses all 16 observations to estimate its parameters. At this composition it overshoots the measurement by 49.22 J/mol.'],
+    ['Data','1116 J/mol','The authors derived excess Gibbs energy from pressure data. This value corresponds to an ethanol mole fraction of 0.4069 in 1-chlorobutane.'],
+    ['Fit','1165.22 J/mol','The model uses all 16 observations to estimate its parameters. At this composition it overshoots the tabulated value by 49.22 J/mol.'],
     ['Fit error','RMSE 32.59 J/mol','The root mean square error covers the same 16 points used to fit the model. Predictive accuracy on new data requires a separate test.']
   ]
   const [title,value,body]=pages[i]
