@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050505">
+<title>ankhov — Nikita Udaloy</title>
+<meta name="description" content="Nikita Udaloy · MEPhI · Liquid mixtures, scientific computing and network diagnostics.">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(icon)}">
+<link rel="canonical" href="https://ankhov.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ankhov.github.io/">
+<meta property="og:title" content="ankhov — Nikita Udaloy">
+<meta property="og:description" content="Thermodynamics and software in ASCII. Explore an interactive Margules model and two projects.">
+<meta property="og:image" content="https://ankhov.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ankhov in ASCII above a monochrome mountain range">
+<meta name="twitter:card" content="summary_large_image">
+</head><body>
+<header>
+<nav><a href="#about" data-t="about"></a><a href="#research" data-t="research"></a><a href="#projects" data-t="projects"></a><a href="#contacts" data-t="contact"></a></nav>
+<div class="options"><button id="lang">RU</button><button id="fx" aria-pressed="true">FX</button><button id="shell" aria-label="Terminal" aria-controls="terminal">[&gt;_]</button></div>
+</header>
+<main>
+<div id="home">
+<canvas aria-hidden="true"></canvas>
+<div class="identity"><h1>ankhov</h1><p data-t="name"></p><small data-t="line"></small></div>
+<footer><output aria-hidden="true"></output><button id="light"></button></footer>
+<a class="down" href="#about" aria-label="↓">[ ↓ ]</a>
+</div>
+<section id="about">
+<div class="split"><div><h2 data-t="about"></h2><p data-t="intro"></p><p data-t="work"></p>
+<button id="hint" data-t="hint"></button></div>
+<div class="specimen"><pre id="orbit" aria-hidden="true"></pre><small data-t="phase"></small></div></div>
+</section>
+<section id="research">
+<div class="split">
+<div><h2 data-t="research"></h2><h3 data-t="model"></h3><p data-t="science"></p>
+<code>Gᴱ/RT = x₁x₂(A₁₂x₁ + A₂₁x₂)</code>
+<p data-t="try" data-view="flat" hidden></p><p data-t="meshHelp" data-view="mesh"></p></div>
+<div class="plot">
+<div class="plotbar"><div class="modes"><button id="mesh" aria-pressed="true" data-t="mesh"></button><button id="flat" aria-pressed="false" data-t="flat"></button></div><button id="reset" data-t="reset"></button></div>
+<small data-t="demo"></small><div id="reading"></div>
+<canvas tabindex="0" id="surface" aria-describedby="reading"></canvas>
+<pre hidden id="curve" aria-hidden="true"></pre>
+<div class="presets"><button data-set="2.5,1.5" data-t="peak"></button><button data-set="-2,-3" data-t="dip"></button><button data-set="4,-4" data-t="wave"></button><button data-set="0,0" data-t="zero"></button></div>
+<label>A₁₂<input type="range" min="-5" max="5" step="0.1" value="2.5"><output></output></label><label>A₂₁<input type="range" min="-5" max="5" step="0.1" value="1.5"><output></output></label><label>x₂<input type="range" min="0" max="1" step="0.01" value="0.5"><output></output></label>
+</div></div>
+</section>
+<section id="projects"><h2 data-t="projects"></h2><div class="cards"><!--projects--></div></section>
+<section id="stack"><div class="split"><div><h2 data-t="stack"></h2>
+<dl><dt>01 / Python</dt><dd>Django · NumPy · Plotly</dd><dt>02 / Go</dt><dd>Wails · SQLite</dd><dt>03 / TypeScript</dt><dd>React · Canvas 2D · Vite</dd></dl></div>
+<div id="education"><h2 data-t="education"></h2><p data-t="uni"></p><p data-t="languages"></p></div></div></section>
+<section id="contacts"><h2 data-t="contact"></h2>
+<pre id="horizon" aria-hidden="true"></pre>
+<div class="email"><a href="mailto:udaloina@gmail.com">udaloina@gmail.com</a><button id="copy" data-t="copy"></button></div>
+<div class="links"><a href="https://github.com/ankhov">GitHub ↗</a><a href="https://t.me/sIeepdeprivation">Telegram ↗</a><a href="https://t.me/ankhovv" data-t="channel"></a></div>
+<div class="links"><a href="#home">↑ ankhov</a><button id="audio">sound</button><button id="crt">CRT</button></div>
+</section></main>
+<dialog id="terminal" aria-label="Terminal">
+<div class="bar"><span>▣ &nbsp; ankhov@portfolio</span><div><button id="mini">─</button><button id="zoom">□</button><button id="exit" aria-label="Esc">×</button></div></div>
+<div id="screen">
+<div class="welcome">
+<div class="summit" aria-hidden="true">
+<pre>.                               +               +       .                          .
+       +             .                          .       *#####*                            +
+             .                                        *##@@@@@##*    .        +
+                %                 .                   *#@@@@@@@#*
+              @@#;        .                           *#@@@@@@@#*                 @%
+             @%#*.;=     %                     .      **#@@@@@#**         .      @**==
+           @##+*+.;:* @%#*:++          .                **###**  #@            @@#=+:=+++      .
+= = .   @@@#*+;+;:;:==%*#=:==#++                            . %*%*@**       @%@#%+=;.;=*;=;  %@%
+;;.+ +  %#%+*;:;;:.: :++#=;:;=;;:=;                 .      %#@*%#*#=+==:  @@##*+*==;..;;:;.=%%@#
+:..:+++@+*+=+:;:; .  .;**+: ..:.;;;*+     @  @%%#+;+    @%%+*#*%**=::;;:+=@@**;=;==;. . ...;*%##
+ ...+;+#;=;===:..     ;+=+    ..=:;;;+;%*%#@@##+*:;+=+=@###=*+#**=.  ;:;=;#++=;;;=:;     .::*++*
+ : .;.;+;::;;=        ;:;:     .;:: ::;##%+@#*+=+.=;+=:#=*+++++=+..  ::;::=;=;=:;:..     .:.+:;;
+ : .   =;.;.;.        : .        .    ;*%*=*++=+=.::=..=;++*;=::: .   .....;:;=.:        .  ; ..
+       =::: .                        .:*#=;:=;=+;.  . .;=;+=;:   ..       .:.;:.            .  .</pre>
+</div>
+<div data-t="help"></div></div>
+<pre id="log" role="log"></pre></div>
+<div id="shortcuts"><button>help</button><button>neofetch</button><button>ls</button><button>graph</button><button>contacts</button></div>
+<form><span>~/ $</span><input id="cmd" autocomplete="off" autofocus spellcheck="false" aria-label="Command"><button>↵</button></form>
+</dialog>
+<div id="trace" aria-hidden="true">·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     ·  .   +   :   ·    .     </div>
+<div id="boot" hidden aria-hidden="true">ankhov / init <span>░▒▓█</span></div>
+<script type="module" src="/src/main.ts"></script></body></html>

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "CurvativeParameter",
+    "title": "CurvativeParameter",
+    "tech": "Python · Django · NumPy",
+    "en": "Fit the Margules model to experimental data. Compare five optimizers and inspect residuals at each composition.",
+    "ru": "Подбор параметров модели Маргулеса по экспериментальным данным. Можно сравнить пять методов оптимизации и увидеть отклонения для каждого состава."
+  },
+  {
+    "id": "NDE",
+    "title": "Network Diagnostics Engine",
+    "tech": "Go · Wails · React · SQLite",
+    "en": "Follow latency, jitter and packet loss in a desktop dashboard. Trace routes and keep measurements locally in SQLite.",
+    "ru": "Настольное приложение показывает задержку, джиттер и потерю пакетов. Строит маршрут до узла и хранит измерения локально в SQLite."
+  }
+]

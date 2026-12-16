@@ -1,0 +1,20 @@
+{
+  "name": "ankhov-card",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "npm run build && playwright test",
+    "social": "node scripts/social.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@playwright/test": "^1.66.0",
+    "playwright": "https://registry.npmjs.org/playwright/-/playwright-1.66.0.tgz",
+    "playwright-core": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.66.0.tgz",
+    "typescript": "^7.0.2",
+    "vite": "^7.3.8"
+  }
+}
